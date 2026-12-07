@@ -17,10 +17,10 @@ type Slot = { x: number; y: number; w?: number; h?: number; src?: string };
 
 // Image slots — drop an image path into `src` (e.g. "/moodboard/01.jpg" in /public) to fill one.
 const SLOTS: Slot[] = [
-  { x: 83, y: 302 },
-  { x: 247, y: 302 },
+  { x: 83, y: 302, src: "/moodboard/01.png" },
+  { x: 247, y: 302, src: "/moodboard/02.png" },
   { x: 83, y: 466 },
-  { x: 413, y: 465 },
+  { x: 413, y: 465, src: "/moodboard/03.png" },
   { x: 247, y: 640 },
   { x: 415, y: 640 },
   { x: 79, y: 809 },
