@@ -13,24 +13,32 @@ export const metadata: Metadata = {
  * measured from the reference layout. The canvas scales to the viewport.
  */
 
-type Slot = { x: number; y: number; w?: number; h?: number; src?: string };
+type Slot = {
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  src?: string;
+  /** Which part of the image to keep when it's cropped square (CSS object-position). */
+  focus?: string;
+};
 
 // Image slots — drop an image path into `src` (e.g. "/moodboard/01.jpg" in /public) to fill one.
 const SLOTS: Slot[] = [
-  { x: 83, y: 302, src: "/moodboard/01.png" },
-  { x: 247, y: 302, src: "/moodboard/02.png" },
-  { x: 83, y: 466 },
-  { x: 413, y: 465, src: "/moodboard/03.png" },
-  { x: 247, y: 640 },
-  { x: 415, y: 640 },
-  { x: 79, y: 809 },
-  { x: 247, y: 809 },
-  { x: 585, y: 809 },
-  { x: 247, y: 980 },
-  { x: 416, y: 979 },
-  { x: 76, y: 1173, w: 159, h: 158 },
-  { x: 249, y: 1346 },
-  { x: 430, y: 1347 },
+  { x: 83, y: 302, src: "/moodboard/01.png" }, // (1)
+  { x: 247, y: 302, src: "/moodboard/02.png" }, // (2)
+  { x: 83, y: 466 }, // unnumbered
+  { x: 413, y: 465, src: "/moodboard/03.png" }, // (3)
+  { x: 247, y: 640, src: "/moodboard/04.png", focus: "left center" }, // (4)
+  { x: 415, y: 640, src: "/moodboard/06.png" }, // (6)
+  { x: 79, y: 809, src: "/moodboard/07.png" }, // (7)
+  { x: 247, y: 809, src: "/moodboard/05.png", focus: "center 45%" }, // (5)
+  { x: 585, y: 809, src: "/moodboard/10.png", focus: "center top" }, // (10)
+  { x: 247, y: 980, src: "/moodboard/08.png" }, // (8)
+  { x: 416, y: 979, src: "/moodboard/09.png" }, // (9)
+  { x: 76, y: 1173, w: 159, h: 158, src: "/moodboard/11.png" }, // (11)
+  { x: 249, y: 1346, src: "/moodboard/12.png" }, // (12)
+  { x: 430, y: 1347, src: "/moodboard/13.png" }, // (13)
 ];
 
 const LABELS: { n: number; x: number; y: number }[] = [
@@ -60,11 +68,11 @@ const SQUARES: { x: number; y: number; s?: number }[] = [
 ];
 
 const COPY = {
-  titleTop: "June",
+  titleTop: "Mood",
   // Runs off the right edge of the screen and wraps back in from the left,
   // so both are padded to stay clipped by the screen edge at any aspect ratio.
-  titleBottom: "so faaaaaaaaaaaaaaaaaaaa",
-  titleWrap: "aaaaaaaaaaaaaaaaaar",
+  titleBottom: "boaaaaaaaaaaa",
+  titleWrap: "aaaaaaaaaaaard",
   note: ["visual references for", "Orikin"],
   credit: "a moodboard by ashish",
   dates: "7th December 2026",
@@ -472,6 +480,97 @@ const COLOR_TILES: Tile[] = [
   },
 ];
 
+/* ───────────── Design guidelines board ───────────── */
+
+const GUIDE_COPY: BoardCopy = {
+  titleTop: "Guid",
+  titleBottom: "elinesssssssssssssssssss",
+  titleWrap: "ssssssssssssssssssss",
+  spec: [
+    "voice — plain, warm, lowercase",
+    "corners — 4px cards, 12px sheets",
+    "motion — 200ms, ease-out",
+    "icons — 1.5px line, no fills",
+  ],
+};
+
+const rule = (title: string, body: string): ReactNode => (
+  <span className={styles.theme}>
+    <span className={styles.bold} style={{ ...fs(28), whiteSpace: "normal" }}>
+      {title}
+    </span>
+    <span className={styles.reg} style={{ ...fs(17), lineHeight: 1.2 }}>
+      {body}
+    </span>
+  </span>
+);
+
+const GUIDE_TILES: Tile[] = [
+  {
+    n: 1,
+    x: 83,
+    y: 302,
+    label: [82, 262],
+    content: rule("Calm", "space is a feature, let content breathe"),
+  },
+  {
+    n: 2,
+    x: 247,
+    y: 302,
+    label: [245, 262],
+    content: rule("One blue", "ink only for actions and trust"),
+  },
+  {
+    n: 3,
+    x: 413,
+    y: 465,
+    label: [539, 425],
+    ink: true,
+    content: rule("Verified", "a seal, not a tick"),
+  },
+  {
+    n: 4,
+    x: 83,
+    y: 466,
+    w: 321,
+    label: [83, 636],
+    content: rule(
+      "Woven grid",
+      "12 columns · 8pt rhythm · strict edges, like warp and weft",
+    ),
+  },
+  {
+    n: 5,
+    x: 247,
+    y: 640,
+    label: [198, 777],
+    content: rule("Private", "hidden until you choose to be found"),
+  },
+  {
+    n: 6,
+    x: 415,
+    y: 640,
+    label: [587, 600],
+    content: rule("Real people", "natural light, faces, no stock"),
+  },
+  {
+    n: 7,
+    x: 79,
+    y: 809,
+    w: 325,
+    label: [78, 996],
+    content: rule("Type", "Helvetica · two weights · tight display, open body"),
+  },
+  {
+    n: 8,
+    x: 585,
+    y: 809,
+    label: [703, 982],
+    ink: true,
+    content: rule("Avoid", "gradients, neon, clutter, loud badges"),
+  },
+];
+
 /* ───────────── Shared board ───────────── */
 
 type BoardCopy = {
@@ -486,14 +585,30 @@ function Board({
   copy,
   tiles,
   squares,
+  cropBottom,
+  notePos = [759, 1300],
 }: {
   label: string;
   copy: BoardCopy;
   tiles: Tile[];
   squares: typeof SQUARES;
+  /** Where this board's paper ends (design px); defaults to the CSS value. */
+  cropBottom?: number;
+  notePos?: [number, number];
 }) {
+  const visibleSquares = cropBottom
+    ? squares.filter((q) => q.y + (q.s ?? 31) <= cropBottom)
+    : squares;
   return (
-    <section className={styles.stage} aria-label={label}>
+    <section
+      className={styles.stage}
+      aria-label={label}
+      style={
+        cropBottom
+          ? ({ "--crop-bottom": cropBottom } as CSSProperties)
+          : undefined
+      }
+    >
       <div className={styles.canvas}>
         <h2 className={styles.title}>
           <span className={styles.titleTop} style={pos(686, 262)}>
@@ -527,7 +642,7 @@ function Board({
           </Fragment>
         ))}
 
-        {squares.map((q, i) => (
+        {visibleSquares.map((q, i) => (
           <span
             key={i}
             className={styles.square}
@@ -536,7 +651,7 @@ function Board({
           />
         ))}
 
-        <p className={styles.note} style={pos(759, 1300)}>
+        <p className={styles.note} style={pos(notePos[0], notePos[1])}>
           {copy.spec.map((line, i) => (
             <span key={i}>
               {line}
@@ -582,7 +697,12 @@ export default function MoodboardPage() {
                 >
                   {s.src && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={s.src} alt="" className={styles.slotImg} />
+                    <img
+                      src={s.src}
+                      alt=""
+                      className={styles.slotImg}
+                      style={{ objectPosition: s.focus }}
+                    />
                   )}
                 </figure>
               ))}
@@ -624,6 +744,14 @@ export default function MoodboardPage() {
             copy={COLOR_COPY}
             tiles={COLOR_TILES}
             squares={TYPE_SQUARES}
+          />
+          <Board
+            label="Design guidelines"
+            copy={GUIDE_COPY}
+            tiles={GUIDE_TILES}
+            squares={TYPE_SQUARES}
+            cropBottom={1060}
+            notePos={[759, 640]}
           />
 
           <footer className={styles.footer}>
