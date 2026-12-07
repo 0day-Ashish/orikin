@@ -35,10 +35,15 @@
 }
 
 /* Each 1080x1920 board */
+/* Each board keeps the 1080x1920 coordinate system but is cropped to its
+   content (y 140 → 1600), so boards sit close together without empty paper. */
 .stage {
+  --crop-top: 140;
+  --crop-bottom: 1600;
+
   position: relative;
   width: 100%;
-  aspect-ratio: 1080 / 1920;
+  height: calc(var(--u) * (var(--crop-bottom) - var(--crop-top)));
 }
 
 /* Watercolor-paper grain: fine tooth + coarse fibre */
@@ -70,6 +75,12 @@
   position: absolute;
   inset: 0;
   z-index: 1;
+}
+
+.stage > .canvas {
+  top: calc(var(--u) * var(--crop-top) * -1);
+  bottom: auto;
+  height: calc(var(--u) * 1920);
 }
 
 .canvas > * {
@@ -210,4 +221,11 @@
   display: flex;
   align-items: flex-end;
   padding: calc(var(--u) * 12);
+}
+
+/* Single page footer after the last board */
+.footer {
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 150);
 }

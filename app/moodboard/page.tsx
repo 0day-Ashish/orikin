@@ -90,7 +90,6 @@ const TYPE_COPY: BoardCopy = {
     "body — Regular, −4.5%",
     "labels — Regular, +6%",
   ],
-  credit: "typography for Orikin",
 };
 
 // Same squares as the moodboard, minus the one that covered the alphabet tile.
@@ -287,8 +286,8 @@ const PALETTE = {
 };
 
 const COLOR_COPY: BoardCopy = {
-  titleTop: "Colo",
-  titleBottom: "ur themmmmmmmmmmmmmmmmmm",
+  titleTop: "Colour",
+  titleBottom: "themmmmmmmmmmmmmmmmmm",
   titleWrap: "mmmmmmmmmmmmmmmmmmes",
   spec: [
     `primary — Ink ${PALETTE.ink}`,
@@ -296,7 +295,6 @@ const COLOR_COPY: BoardCopy = {
     `surface — Stone ${PALETTE.stone}`,
     `accent — Mist ${PALETTE.mist}`,
   ],
-  credit: "colour themes for Orikin",
 };
 
 const swatch = (name: string, hex: string, onDark: boolean) => ({
@@ -481,7 +479,6 @@ type BoardCopy = {
   titleBottom: string;
   titleWrap: string;
   spec: string[];
-  credit: string;
 };
 
 function Board({
@@ -546,12 +543,6 @@ function Board({
               <br />
             </span>
           ))}
-        </p>
-        <p className={styles.small} style={pos(252, 1736)}>
-          {copy.credit}
-        </p>
-        <p className={styles.small} style={pos(760, 1740)}>
-          {COPY.dates}
         </p>
       </div>
     </section>
@@ -619,12 +610,6 @@ export default function MoodboardPage() {
                 <br />
                 {COPY.note[1]}
               </p>
-              <p className={styles.small} style={pos(252, 1736)}>
-                {COPY.credit}
-              </p>
-              <p className={styles.small} style={pos(760, 1740)}>
-                {COPY.dates}
-              </p>
             </div>
           </section>
 
@@ -640,6 +625,17 @@ export default function MoodboardPage() {
             tiles={COLOR_TILES}
             squares={TYPE_SQUARES}
           />
+
+          <footer className={styles.footer}>
+            <div className={styles.canvas}>
+              <p className={styles.small} style={pos(252, 50)}>
+                {COPY.credit}
+              </p>
+              <p className={styles.small} style={pos(760, 54)}>
+                {COPY.dates}
+              </p>
+            </div>
+          </footer>
         </div>
       </main>
     </SmoothScroll>
